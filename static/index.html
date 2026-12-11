@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Ticket Triage System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>AI Customer Support Ticket Triage</h1>
+    <p>Intelligent Classification, Prioritization and Routing</p>
+</header>
+
+<main>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Tickets</h3>
+            <h2 id="totalTickets">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Critical Tickets</h3>
+            <h2 id="criticalTickets" class="red">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>High Priority</h3>
+            <h2 id="highPriority" class="orange">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Classified Tickets</h3>
+            <h2 id="classifiedTickets" class="green">0</h2>
+        </div>
+    </section>
+
+    <section class="two-column">
+
+        <div class="panel">
+            <h2>Analyze Customer Ticket</h2>
+
+            <form id="ticketForm">
+
+                <label>Ticket Subject</label>
+                <input type="text" id="subject"
+                       placeholder="Enter ticket subject"
+                       maxlength="200" required>
+
+                <label>Customer Complaint</label>
+                <textarea id="body" rows="6"
+                          maxlength="2000"
+                          placeholder="Enter customer complaint"
+                          required></textarea>
+
+                <button type="submit" id="analyzeButton">
+                    Analyze Ticket
+                </button>
+
+            </form>
+
+            <p id="status"></p>
+        </div>
+
+        <div class="panel">
+            <h2>AI Classification Result</h2>
+
+            <div id="result">
+                <p class="muted">
+                    Submit a ticket to view AI analysis.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Bulk Ticket Upload</h2>
+
+        <p>Upload a CSV containing subject and body columns.</p>
+
+        <input type="file" id="csvFile" accept=".csv">
+
+        <button id="uploadButton" onclick="uploadCSV()">
+            Upload and Classify
+        </button>
+
+        <p id="uploadStatus"></p>
+
+    </section>
+
+    <h2>Ticket Analytics</h2>
+
+    <section class="two-column">
+
+        <div class="panel">
+            <h3>Tickets by Category</h3>
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Priority Distribution</h3>
+            <div class="chart-container">
+                <canvas id="priorityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Customer Sentiment</h3>
+            <div class="chart-container">
+                <canvas id="sentimentChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Team Allocation</h3>
+            <div class="chart-container">
+                <canvas id="teamChart"></canvas>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Ticket History</h2>
+
+        <div class="filters">
+
+            <input type="text" id="search"
+                   placeholder="Search tickets..."
+                   oninput="renderTickets()">
+
+            <select id="categoryFilter"
+                    onchange="renderTickets()">
+
+                <option value="">All Categories</option>
+                <option>Billing</option>
+                <option>Technical</option>
+                <option>Account</option>
+                <option>Delivery</option>
+                <option>Order</option>
+                <option>Security</option>
+                <option>General</option>
+                <option>Other</option>
+
+            </select>
+
+            <select id="priorityFilter"
+                    onchange="renderTickets()">
+
+                <option value="">All Priorities</option>
+                <option>P1</option>
+                <option>P2</option>
+                <option>P3</option>
+                <option>P4</option>
+
+            </select>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Sentiment</th>
+                        <th>Assigned Team</th>
+                        <th>Draft Reply</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ticketTable"></tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    AI Customer Support Ticket Triage System |
+    Powered by Gemini AI, FastAPI and SQLite
+</footer>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
