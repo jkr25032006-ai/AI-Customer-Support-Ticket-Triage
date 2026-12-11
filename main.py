@@ -172,3 +172,68 @@ app.mount(
 @app.get("/dashboard")
 def dashboard():
     return FileResponse(STATIC_DIR / "index.html")
+
+import os
+import secrets
+import base64
+
+from fastapi import Request
+from fastapi.responses import Response
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.middleware("http")
+async def protect_application(request: Request, call_next):
+
+    if request.url.path == "/health":
+        return await call_next(request)
+
+    username = os.getenv("APP_USERNAME")
+    password = os.getenv("APP_PASSWORD")
+
+    if not username or not password:
+        return Response(
+            content="Authentication is not configured.",
+            status_code=503
+        )
+
+    authorization = request.headers.get("Authorization", "")
+
+    if authorization.startswith("Basic "):
+
+        try:
+            encoded = authorization.split(" ", 1)[1]
+
+            decoded = base64.b64decode(
+                encoded, validate=True
+            ).decode("utf-8")
+
+            entered_username, entered_password = decoded.split(":", 1)
+
+            valid_username = secrets.compare_digest(
+                entered_username.encode("utf-8"),
+                username.encode("utf-8")
+            )
+
+            valid_password = secrets.compare_digest(
+                entered_password.encode("utf-8"),
+                password.encode("utf-8")
+            )
+
+            if valid_username and valid_password:
+                return await call_next(request)
+
+        except (ValueError, UnicodeError):
+            pass
+
+    return Response(
+        content="Authentication required",
+        status_code=401,
+        headers={
+            "WWW-Authenticate": 'Basic realm="Ticket Triage"'
+        }
+    )
