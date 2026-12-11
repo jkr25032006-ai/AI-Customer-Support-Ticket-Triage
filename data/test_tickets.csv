@@ -1,0 +1,21 @@
+id,subject,body,expected_category,expected_priority,expected_sentiment,expected_team
+1,Duplicate payment,I was charged twice for my order. Refund the extra amount immediately.,Billing,P2,Frustrated,Payments Team
+2,Unauthorized transaction,Someone stole money from my account. I am furious!,Security,P1,Angry,Security Team
+3,Application crash,The application keeps crashing whenever I open it. This is frustrating.,Technical,P2,Frustrated,Technical Support
+4,Delayed delivery,My parcel has not arrived on the expected date. I am disappointed.,Delivery,P3,Frustrated,Delivery Team
+5,Product availability,Is this product available in blue colour?,General,P4,Neutral,Customer Support
+6,Password reset,How can I reset my account password?,Account,P4,Neutral,Account Support
+7,Incorrect food order,I received the wrong food item. This is disappointing.,Order,P3,Frustrated,Order Support
+8,Refund pending,My refund has not arrived after ten days. I am frustrated.,Billing,P2,Frustrated,Payments Team
+9,Account hacked,A hacker has accessed my account and changed my password. I am furious.,Security,P1,Angry,Security Team
+10,Excellent service,Thank you for your excellent customer service. I am very happy.,General,P4,Positive,Customer Support
+11,Payment failure,My money was deducted but the payment failed. Please resolve this urgently.,Billing,P2,Frustrated,Payments Team
+12,Update profile,How do I change my registered email address?,Account,P4,Neutral,Account Support
+13,Damaged product,The product I received is damaged. I am disappointed.,Order,P3,Frustrated,Order Support
+14,Track parcel,Could you provide the current delivery status of my parcel?,Delivery,P3,Neutral,Delivery Team
+15,Website unavailable,Your website is completely unavailable and I cannot access any services.,Technical,P2,Frustrated,Technical Support
+16,Suspicious login,An unknown person logged into my account and is changing my details. I am furious.,Security,P1,Angry,Security Team
+17,Cancel order,I would like to cancel my recent order.,Order,P3,Neutral,Order Support
+18,Delivery address issue,My package was delivered to the wrong address. I am frustrated.,Delivery,P3,Frustrated,Delivery Team
+19,Feature suggestion,Your application is great. I would love to see a dark mode feature.,General,P4,Positive,Customer Support
+20,Invoice request,Could you send me a copy of my payment invoice?,Billing,P4,Neutral,Payments Team
